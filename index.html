@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ahmed's Gaming Hub</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #020617;
+  height: 100vh;
+  padding-top: 20px;
+  position: fixed;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.tab {
+  display: block;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.tab:hover {
+  background: #1e293b;
+}
+
+/* MAIN */
+.main {
+  margin-left: 220px;
+  padding: 40px;
+  width: 100%;
+}
+
+/* PAGES */
+.page {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+/* BIG UI CARDS */
+.card {
+  background: #1e293b;
+  padding: 40px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+/* BIG BUTTONS */
+.big-btn {
+  display: block;
+  width: 300px;
+  margin: 20px auto;
+  padding: 20px;
+  font-size: 22px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.fortnite { background: #a855f7; }
+.roblox { background: #f97316; }
+
+.big-btn:hover {
+  transform: scale(1.1);
+}
+
+/* MINI GAME */
+.game-box {
+  margin-top: 20px;
+}
+
+.game-btn {
+  padding: 15px 25px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>🎮 Ahmed</h2>
+
+  <div class="tab" onclick="showPage('home')">🏠 Home</div>
+  <div class="tab" onclick="showPage('clips')">🎬 Clips</div>
+  <div class="tab" onclick="showPage('support')">📞 Support</div>
+  <div class="tab" onclick="showPage('game')">🎲 Mini Game</div>
+</div>
+
+<div class="main">
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <h1>👋 Hello, my name is Ahmed</h1>
+    <div class="card">
+      <p>I love playing games and hitting funny clips 😂🔥</p>
+      <p>Use the menu on the left to explore my site.</p>
+    </div>
+  </div>
+
+  <!-- CLIPS -->
+  <div id="clips" class="page">
+    <h1>🎬 My Clips</h1>
+
+    <button class="big-btn fortnite" onclick="goFortnite()">Fortnite Clips</button>
+    <button class="big-btn roblox" onclick="goRoblox()">Roblox Clips</button>
+  </div>
+
+  <!-- SUPPORT -->
+  <div id="support" class="page">
+    <h1>📞 Support</h1>
+
+    <div class="card">
+      <p id="phone">966 55 765 1094</p>
+      <button onclick="copyText('phone')">Copy Phone</button>
+
+      <br><br>
+
+      <p id="email">ahmedisblack@gmail.com</p>
+      <button onclick="copyText('email')">Copy Email</button>
+    </div>
+  </div>
+
+  <!-- MINI GAME -->
+  <div id="game" class="page">
+    <h1>🎲 Mini Game</h1>
+
+    <div class="card game-box">
+      <p>Click the button and try your luck!</p>
+      <button class="game-btn" onclick="playGame()">Click Me 🎯</button>
+      <p id="result"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+}
+
+function goFortnite() {
+  window.open("https://medal.tv/games/fortnite/clips/mnOpuqiNQXlrHfiH_?invite=cr-MSxHRUosNDMzMTkyNTAz&v=300", "_blank");
+}
+
+function goRoblox() {
+  window.open("https://medal.tv/games/roblox/clips/mpwh57mnB0bH7Df11?invite=cr-MSxoT3EsNDMzMTkyNTAz&v=300", "_blank");
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied: " + text);
+}
+
+function playGame() {
+  let num = Math.floor(Math.random() * 10);
+  if (num > 5) {
+    document.getElementById("result").innerText = "🔥 You Win!";
+  } else {
+    document.getElementById("result").innerText = "❌ You Lose!";
+  }
+}
+</script>
+
+</body>
+</html>
